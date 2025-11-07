@@ -1,0 +1,76 @@
+{
+  "site": {
+    "title": "Recreational Program",
+    "subtitle": "We teach kids to <span class=\"font-semibold text-[#ffba08]\">grow, master, achieve</span>.",
+    "cta": [
+      { "label": "Enroll Now", "href": "#enroll", "primary": true },
+      { "label": "Explore Programs", "href": "#preschool", "primary": false }
+    ],
+    "portalUrl": "https://yourgymportal.com"
+  },
+  "nav": [
+    { "id": "mission", "label": "Mission", "href": "#mission" },
+    { "id": "preschool", "label": "Preschool", "href": "#preschool" },
+    { "id": "schoolage", "label": "School Age", "href": "#schoolage" },
+    { "id": "events", "label": "Events", "href": "#events" },
+    { "id": "enroll", "label": "Enroll", "href": "#enroll" }
+  ],
+  "sections": [
+    {
+      "id": "mission",
+      "title": "Our Mission",
+      "accentColor": "#5bc0eb",
+      "paragraphs": [
+        "Our Recreational Program provides a <span class=\"font-semibold text-[#ffba08]\">safe, intentional, and positive</span> gymnastics experience that helps children build confidence, master skills, and love movement. Each class is structured to grow strong foundations through thoughtful progressions, emphasizing technique, safety, and joy in learning."
+      ]
+    },
+    {
+      "id": "preschool",
+      "title": "Preschool Program (Ages 18 mo – 5 yrs)",
+      "accentColor": "#e11937",
+      "paragraphs": [
+        "Our Preschool classes introduce the world of gymnastics through fun, imaginative movement. With focus on balance, strength, and coordination, every class builds early motor development and confidence in a playful environment."
+      ],
+      "cards": [
+        { "title": "Parent & Tot", "subtitle": "Ages 18 months–3 years. A parent-participation class where toddlers explore movement, balance, and coordination through guided play.", "media": "/loop-parent-tot.mp4", "mediaType": "video", "borderColor": "#ffba08", "titleColor": "#5bc0eb" },
+        { "title": "Preschool Gymnastics", "subtitle": "Ages 3–4. Structured skill stations and themed circuits that introduce gymnastics basics in an engaging, confidence-building way.", "media": "/loop-preschool.mp4", "mediaType": "video", "borderColor": "#ffba08", "titleColor": "#5bc0eb" },
+        { "title": "KinderGym", "subtitle": "Ages 4–5. A transitional class preparing gymnasts for school-age levels with emphasis on independence, form, and strength.", "media": "/loop-kindergym.mp4", "mediaType": "video", "borderColor": "#ffba08", "titleColor": "#5bc0eb" }
+      ]
+    },
+    {
+      "id": "schoolage",
+      "title": "School Age Classes (Ages 6+)",
+      "accentColor": "#5bc0eb",
+      "paragraphs": [
+        "From beginner to advanced, our School Age Program focuses on real skill progressions and visible growth. Each gymnast follows a structured pathway with encouragement, tracking, and achievement at every step."
+      ],
+      "cards": [
+        { "title": "Beginner", "subtitle": "New gymnasts learning cartwheels, handstands, and basic shapes with proper technique.", "media": "/loop-beginner.mp4", "mediaType": "video", "borderColor": "#e11937", "titleColor": "#e11937" },
+        { "title": "Intermediate", "subtitle": "Building on fundamentals, athletes work on round-offs, bridges, and strength for advanced skills.", "media": "/loop-intermediate.mp4", "mediaType": "video", "borderColor": "#e11937", "titleColor": "#e11937" },
+        { "title": "Advanced", "subtitle": "Athletes refine skills like back handsprings and aerials with emphasis on strength, form, and safety.", "media": "/loop-advanced.mp4", "mediaType": "video", "borderColor": "#e11937", "titleColor": "#e11937" }
+      ]
+    },
+    {
+      "id": "events",
+      "title": "Special Events",
+      "accentColor": "#ffba08",
+      "paragraphs": [
+        "We love celebrating movement! Join us for events that encourage creativity, teamwork, and fun while keeping kids active and confident."
+      ],
+      "cards": [
+        { "title": "Bring a Friend Week", "subtitle": "Invite your bestie to join class for free and share the fun of gymnastics together.", "media": "/loop-friendweek.mp4", "mediaType": "video", "borderColor": "#5bc0eb", "titleColor": "#5bc0eb" },
+        { "title": "Parents' Night Out", "subtitle": "A night of games, obstacle courses, and fun while parents enjoy an evening off!", "media": "/loop-pno.mp4", "mediaType": "video", "borderColor": "#5bc0eb", "titleColor": "#5bc0eb" },
+        { "title": "Camps & Clinics", "subtitle": "Holiday camps and skill-focused clinics keep athletes growing all year long.", "media": "/loop-camps.mp4", "mediaType": "video", "borderColor": "#5bc0eb", "titleColor": "#5bc0eb" }
+      ]
+    },
+    {
+      "id": "enroll",
+      "title": "After Your Trial Class",
+      "accentColor": "#e11937",
+      "paragraphs": [
+        "We hope your child had an amazing time in class! If you’re ready to make gymnastics a part of your weekly routine, you can easily enroll below. Our front desk team is happy to help answer any questions, discuss class availability, or assist with next steps."
+      ],
+      "enroll": true
+    }
+  ]
+}
