@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recreational Program Landing Page</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-[#fff7f7] via-[#f6e6df] to-[#fff7f7] text-gray-800 antialiased">
+
+  <!-- Header Section with Navigation (rendered from `content` below) -->
+  <header class="max-w-5xl mx-auto px-6 py-12 text-center">
+    <h1 id="site-title" class="text-5xl font-extrabold text-[#e11937] mb-2">Recreational Program</h1>
+    <p id="site-subtitle" class="text-lg text-gray-700">We teach kids to <span class="font-semibold text-[#5bc0eb]">grow, master, achieve</span>.</p>
+
+    <!-- Rounded Navigation (rendered) -->
+    <nav class="mt-8 mb-8">
+      <ul class="flex flex-wrap justify-center gap-4 font-semibold" id="nav-links">
+        <!-- nav items injected here -->
+      </ul>
+    </nav>
+
+    <div id="cta-area" class="mt-6 flex justify-center gap-4">
+      <!-- CTA buttons injected here -->
+    </div>
+  </header>
+
+  <!-- Sections -->
+  <main id="main-content" class="space-y-10">
+    <!-- Sections injected here from `content.sections` -->
+  </main>
+
+  <!-- Scripts: fetch content.json, renderer + behaviors -->
+  <script>
+    // Fetch content.json and render the page. If fetch fails, error is logged.
+    // Use a local server to allow fetch (file:// won't work for fetch).
+
+    // --- Renderer helpers (same as before) ---
+    function createNavItem(item) {
+      return `
+        <li><a href="${item.href}" class="nav-link px-4 py-2 rounded-full border-2 bg-white text-[#e11937] border-[#e11937] hover:bg-[#ffba08] hover:text-white hover:border-[#ffba08] transition">${item.label}</a></li>
+      `;
+    }
+
+    function createCTA(btn) {
+      if (btn.primary) {
+        return `<a href="${btn.href}" class="px-5 py-3 rounded-full bg-[#e11937] text-white font-semibold shadow hover:bg-[#c21530] transition">${btn.label}</a>`;
+      }
+      return `<a href="${btn.href}" class="px-5 py-3 rounded-full border-2 border-[#e11937] text-[#e11937] font-semibold hover:bg-[#e11937] hover:text-white transition">${btn.label}</a>`;
+    }
+
+    function createCard(card) {
+      const titleStyle = card.titleColor ? `style="color:${card.titleColor}"` : '';
+      const media = card.mediaType === 'video'
+        ? `<video data-observe loop muted playsinline class="object-cover w-full h-full" src="${card.media}"></video>`
+        : `<img src="${card.media}" alt="${card.title}" class="object-cover w-full h-full">`;
+
+      return `
+        <div class="text-center hover:scale-105 transition-transform duration-300">
+          <div class="w-40 h-40 rounded-full overflow-hidden mx-auto shadow-lg border-4 mb-3" style="border-color: ${card.borderColor}">
+            ${media}
+          </div>
+          <h3 class="text-xl font-bold" ${titleStyle}>${card.title}</h3>
+          <p class="text-sm text-gray-700 mt-2">${card.subtitle}</p>
+        </div>
+      `;
+    }
+
+    function renderSection(section, site) {
+      const paragraphs = (section.paragraphs || []).map(p => `<p class="text-gray-700 mb-3">${p}</p>`).join('');
+      const cardsHtml = (section.cards || []).map(createCard).join('');
+      const cardsWrap = cardsHtml ? `<div class="grid md:grid-cols-3 gap-8">${cardsHtml}</div>` : '';
+
+      // special enroll section markup
+      if (section.enroll) {
+        return `
+          <section id="${section.id}" class="max-w-5xl mx-auto bg-white rounded-2xl p-8 shadow-lg border-l-8" style="border-color:${section.accentColor}">
+            <h2 class="text-3xl font-bold" style="color:${section.accentColor}">${section.title}</h2>
+            ${paragraphs}
+            <div class="bg-[#fff4e3] rounded-xl p-6 mb-6 border-l-4" style="border-color:#ffba08">
+              <h3 class="text-2xl font-semibold mb-2 text-[#ffba08]">Talk to the Front Desk</h3>
+              <p class="text-gray-700 text-sm">After your trial class, stop by the front desk to finalize enrollment or find the best fit for your child’s schedule. We’ll help make the process quick and easy!</p>
+            </div>
+            <div class="bg-[#e8f8ff] rounded-xl p-6 border-l-4" style="border-color:#5bc0eb">
+              <h3 class="text-2xl font-semibold mb-2 text-[#5bc0eb]">Enroll Online</h3>
+              <p class="text-gray-700 text-sm mb-3">If you’d prefer to complete enrollment from home, you can use our online portal anytime.</p>
+              <a href="${site.portalUrl}" target="_blank" rel="noopener noreferrer" class="inline-block px-6 py-3 rounded-full bg-[#e11937] text-white font-semibold shadow hover:bg-[#c21530] transition">Go to Parent Portal</a>
+            </div>
+          </section>
+        `;
+      }
+
+      return `
+        <section id="${section.id}" class="max-w-5xl mx-auto bg-white rounded-2xl p-8 shadow-lg border-l-8" style="border-color:${section.accentColor}">
+          <h2 class="text-3xl font-bold" style="color:${section.accentColor}">${section.title}</h2>
+          ${paragraphs}
+          ${cardsWrap}
+        </section>
+      `;
+    }
+
+    function renderAll(data) {
+      // Header
+      const titleEl = document.getElementById('site-title');
+      const subtitleEl = document.getElementById('site-subtitle');
+      if (titleEl) titleEl.textContent = data.site.title;
+      if (subtitleEl) subtitleEl.innerHTML = data.site.subtitle;
+
+      // Nav
+      const navEl = document.getElementById('nav-links');
+      if (navEl) navEl.innerHTML = data.nav.map(createNavItem).join('');
+
+      // CTAs
+      const ctaArea = document.getElementById('cta-area');
+      if (ctaArea) ctaArea.innerHTML = data.site.cta.map(createCTA).join(' ');
+
+      // Sections
+      const main = document.getElementById('main-content');
+      if (main) main.innerHTML = data.sections.map(s => renderSection(s, data.site)).join('\n');
+
+      // Re-init behaviors (scroll highlight + video observer)
+      initScrollHighlight();
+      initVideoObserver();
+    }
+
+    // --- Scroll highlight (uses rendered nav/sections) ---
+    function initScrollHighlight(){
+      const sections = document.querySelectorAll('main section');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      function highlight(){
+        let current = '';
+        sections.forEach(section => {
+          const rect = section.getBoundingClientRect();
+          if(rect.top <= 150 && rect.bottom >= 150){
+            current = section.id;
+          }
+        });
+        navLinks.forEach(link => {
+          link.classList.remove('bg-[#5bc0eb]', 'text-white', 'shadow-md');
+          if(link.getAttribute('href') === '#' + current){
+            link.classList.add('bg-[#5bc0eb]', 'text-white', 'shadow-md');
+          }
+        });
+      }
+
+      window.removeEventListener('scroll', highlight); // harmless if not attached
+      window.addEventListener('scroll', highlight);
+      // run once to set initial state
+      highlight();
+    }
+
+    // --- Video intersection observer ---
+    let _videoObserver = null;
+    function initVideoObserver(){
+      const videos = document.querySelectorAll('video[data-observe]');
+      if(_videoObserver) _videoObserver.disconnect();
+      _videoObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if(entry.isIntersecting){
+            entry.target.play();
+          } else {
+            entry.target.pause();
+          }
+        });
+      }, { threshold: 0.25 });
+      videos.forEach(video => _videoObserver.observe(video));
+    }
+
+    // Fetch and render content.json
+    fetch('content.json')
+      .then(res => {
+        if (!res.ok) throw new Error('Failed to fetch content.json: ' + res.status);
+        return res.json();
+      })
+      .then(data => renderAll(data))
+      .catch(err => {
+        console.error('Error loading content.json:', err);
+        // Optionally: show a user-friendly message or fallback here.
+      });
+  </script>
+</body>
+</html>
